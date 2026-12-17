@@ -36,3 +36,21 @@ add_executable(paveldejimo_demo
 target_compile_definitions(paveldejimo_demo PRIVATE STUDENTAS_DEMO)
 
 install(TARGETS paveldejimo_demo RUNTIME DESTINATION bin)
+
+add_library(balai SHARED balai.cpp balai.h)
+
+target_compile_definitions(balai PRIVATE BALAI_KURIAMA)
+
+set_target_properties(balai PROPERTIES
+    PREFIX ""
+    OUTPUT_NAME "balai"
+)
+
+target_link_libraries(studentai PRIVATE balai)
+
+if(MINGW)
+    target_link_options(studentai PRIVATE -static)
+    target_link_options(balai PRIVATE -static-libgcc -static-libstdc++)
+endif()
+
+install(TARGETS balai RUNTIME DESTINATION bin)

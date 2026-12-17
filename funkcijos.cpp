@@ -1,5 +1,5 @@
 #include "funkcijos.h"
-
+#include "balai.h"
 #include <iostream>
 #include <algorithm>
 #include <iomanip>
@@ -63,8 +63,8 @@ double mediana(vector<int> nd){
     }
     return (nd[n/2-1]+nd[n/2])/2.0;
 }
-double galutinis(double ndRezultatas, int egzaminas){
-    return 0.4*ndRezultatas + 0.6*egzaminas;
+double galutinis(double ndRezultatas, int egzaminas) {
+    return skaiciuotiBala(ndRezultatas, egzaminas);
 }
 template <typename Konteineris>
 bool ivestiStudentaBendrai(Konteineris& studentai) {
