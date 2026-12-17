@@ -16,7 +16,9 @@ add_executable(studentai
 if(MSVC)
     target_compile_options(studentai PRIVATE /W4 /utf-8)
 else()
-    target_compile_options(studentai PRIVATE -O2 -Wall -Wextra -Wpedantic)
+    target_compile_options(studentai PRIVATE
+    "$<$<COMPILE_LANGUAGE:CXX>:-O2;-Wall;-Wextra;-Wpedantic>"
+)
 endif()
 
 install(TARGETS studentai RUNTIME DESTINATION bin)
@@ -54,3 +56,17 @@ if(MINGW)
 endif()
 
 install(TARGETS balai RUNTIME DESTINATION bin)
+
+if(MINGW)
+    enable_language(RC)
+
+    configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/studentai.rc.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/studentai.rc"
+        @ONLY
+    )
+
+    target_sources(studentai PRIVATE
+        "${CMAKE_CURRENT_BINARY_DIR}/studentai.rc"
+    )
+endif()
