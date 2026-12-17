@@ -1,0 +1,14 @@
+*.exe
+*.o
+.vscode/
+rezultatai.txt
+studentai10000.txt
+studentai100000.txt
+studentai1000000.txt
+gen_studentai*.txt
+vargsiukai.txt
+kietiakai.txt
+/generavimo_bandymas/
+/build/
+/diegimas/
+/bin/
